@@ -1,0 +1,128 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+
+.marquee {
+  --marquee-speed: 60s; // will be overridden by prop
+  --marquee-gap: 48px;
+  --pause-on-hover: paused;
+
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+.scroller {
+  display: flex;
+  flex-wrap: nowrap;
+  list-style: none;
+  margin: 0;
+  padding: 1rem 0;
+  white-space: nowrap;
+  will-change: transform;
+  animation: scroll 40s linear infinite;
+}
+
+.partner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 8px 16px;
+  padding: 8px 16px;
+  background: #ffffff;
+  border-radius: 16px;
+  margin: 0 12px;
+  img {
+    height: 48px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    transition: filter 0.4s ease;
+  }
+  &s {
+    padding: 150px 20px;
+    position: relative;
+    z-index: 1;
+    &::before {
+      position: absolute;
+      content: "";
+      top: 50%;
+      right: 15%;
+      width: 50%;
+      height: 46px;
+      background: #b7b5ff;
+      filter: blur(150px);
+      transform: matrix(1, 0, 0, -1, 0, 0);
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 48px;
+      position: relative;
+    }
+    &__left {
+      position: absolute;
+      content: "";
+
+      width: 100%;
+      max-width: 760px;
+      left: 10%;
+      top: 0%;
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+    &__right {
+      position: absolute;
+      content: "";
+      width: 100%;
+      max-width: 960px;
+      right: -5%;
+      top: 20;
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+  }
+}
+
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 24px / 2));
+  }
+}
+// 1340px
+
+@include xxlg-xxxlg {
+  .partner {
+    img {
+      height: 40px;
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .partner {
+    border-radius: 4px;
+    img {
+      height: 30px;
+    }
+    &s {
+      padding: 50px 0;
+    }
+  }
+}

@@ -1,0 +1,83 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.hero {
+  padding: 150px 0 100px 0;
+
+  border-radius: 0px;
+  position: relative;
+  &::after {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    height: 100%;
+    content: "";
+    width: 100%;
+    background: linear-gradient(
+        176.45deg,
+        rgba(223, 224, 254, 0) 63.23%,
+        #d2d4ff 94.17%
+      ),
+      linear-gradient(271.93deg, rgba(255, 255, 255, 0) 21.7%, #ffffff 102.32%);
+    background-blend-mode: normal, normal, lighten;
+    mix-blend-mode: normal;
+  }
+  &__gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    img {
+      @include fullImage;
+    }
+  }
+  &__inner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    z-index: 2;
+    position: relative;
+  }
+  &__image {
+    width: 100%;
+    display: flex;
+    z-index: 2;
+    position: relative;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  h2 {
+    span {
+      font-weight: 400;
+      color: var(--text-secondary);
+      display: block;
+    }
+  }
+  p {
+    max-width: 342px;
+  }
+}
+// 750px
+@include sm-md {
+  .hero {
+    padding-bottom: 60px;
+    &__inner {
+      flex-direction: column;
+      width: 100%;
+      margin-bottom: 24px;
+      h2 {
+        margin-bottom: 16px;
+      }
+      p {
+        max-width: unset;
+      }
+    }
+  }
+}

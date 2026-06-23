@@ -1,0 +1,114 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+h1 {
+  font-family: var(--main-font);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 105%;
+  color: var(--text-main);
+  span {
+    font-family: var(--main-font);
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+}
+h2 {
+  font-family: var(--main-font);
+  font-weight: 600;
+  font-size: 56px;
+  line-height: 120%;
+  color: var(--text-main);
+  &.big {
+    font-weight: 600;
+    font-size: 64px;
+    line-height: 105%;
+  }
+  span {
+    font-family: var(--main-font);
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+}
+
+h3 {
+  font-family: var(--main-font);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 120%;
+  color: var(--text-main);
+}
+h6 {
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 140%;
+  text-transform: uppercase;
+  color: #7e2dff;
+}
+p {
+  &.sm {
+    font-weight: 100;
+    font-size: 16px;
+    line-height: 19px;
+  }
+  &.ex {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+// 1340px
+@include xxlg-xxxlg {
+  h1,
+  h2 {
+    font-size: 46px;
+  }
+  h2 {
+    &.big {
+      font-size: 46px;
+    }
+  }
+  .auto__container {
+    max-width: 1080px;
+  }
+}
+// 1180px
+@include xlg-xxlg {
+}
+// 1024px
+@include lg-xlg {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+// 930px
+@include md-lg {
+  h1,
+  h2 {
+    font-size: 38px;
+  }
+  h2 {
+    &.big {
+      font-size: 38px;
+    }
+  }
+  h3 {
+    font-size: 20px;
+  }
+}
+// 750px
+@include sm-md {
+  .auto__container {
+    padding: 0 16px;
+  }
+}
+
+// 540px
+@include xsm-sm {
+  h1,
+  h2 {
+    font-size: 32px;
+  }
+  h2 {
+    &.big {
+      font-size: 32px;
+    }
+  }
+}

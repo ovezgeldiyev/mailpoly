@@ -1,0 +1,209 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.practices {
+  padding: 150px 0;
+  position: relative;
+  &::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    content: "";
+    background: linear-gradient(
+      359.27deg,
+      rgba(209, 210, 255, 0.2) 0.54%,
+      #ffffff 99.29%
+    );
+    z-index: 1;
+  }
+  &__left {
+    position: absolute;
+    bottom: 0;
+    left: -15%;
+    width: 60%;
+    max-width: 855px;
+    display: flex;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  &__right {
+    position: absolute;
+    bottom: 0;
+    right: -5%;
+    width: 63%;
+    max-width: 910px;
+    display: flex;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  &__bg {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 81%;
+    transform: translateY(-50%);
+    display: flex;
+    pointer-events: none;
+    z-index: 1;
+    img {
+      width: 100%;
+      height: auto;
+    }
+  }
+  &__inner {
+    position: relative;
+    z-index: 2;
+    &-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    &-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 48px;
+    }
+    &-foot {
+      text-align: center;
+      p {
+        max-width: 596px;
+        margin: 0 auto;
+      }
+    }
+  }
+  &Item {
+    width: calc(33.3% - 8px);
+    max-width: 405px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 16px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(245, 241, 255, 0.2) 100%
+    );
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(2px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 5px 8px rgba(255, 255, 255, 0.2);
+    border-radius: 24px;
+    &__content {
+      margin-bottom: 24px;
+    }
+    &__icon {
+      width: 100px;
+      display: flex;
+      margin: auto 0 0 0;
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+    h3 {
+      margin-bottom: 10px;
+    }
+  }
+}
+// 1340px
+@include xxlg-xxxlg {
+  .practices {
+    padding: 130px 0;
+    &__inner {
+      &-title {
+        margin-bottom: 36px;
+      }
+      &-row {
+        margin-bottom: 36px;
+      }
+    }
+    &Item {
+      &__content {
+        margin-bottom: 18px;
+      }
+      &__icon {
+        width: 80px;
+      }
+    }
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .practices {
+    padding: 100px 0;
+    &Item {
+      &__content {
+        margin-bottom: 14px;
+      }
+      &__icon {
+        width: 60px;
+      }
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .practices {
+    padding: 70px 0;
+    &__bg {
+      width: 130%;
+    }
+    &__inner {
+      &-row {
+        flex-direction: column;
+      }
+    }
+    &Item {
+      width: 100%;
+      max-width: unset;
+      margin-bottom: 20px;
+      padding: 24px;
+      &:last-child {
+        margin: 0;
+      }
+      &__content {
+        margin-bottom: 24px;
+      }
+      &__icon {
+        width: 100px;
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .practices {
+    padding: 50px 0;
+    &__left {
+      width: 120%;
+    }
+    &__right {
+      display: none;
+    }
+    &__bg {
+      width: 160%;
+    }
+    &__inner {
+      &-title {
+        margin-bottom: 24px;
+      }
+      &-row {
+        margin-bottom: 24px;
+      }
+    }
+    &Item {
+      padding: 16px;
+      &__content {
+        margin-bottom: 18px;
+      }
+      &__icon {
+        width: 80px;
+      }
+    }
+  }
+}

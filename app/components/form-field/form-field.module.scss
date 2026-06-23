@@ -1,0 +1,64 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.input {
+  position: relative;
+  &__outer {
+    label {
+      font-family: var(--secondary-font);
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 140%;
+      color: var(--text-secondary);
+      display: block;
+      margin-bottom: 12px;
+    }
+  }
+  input {
+    font-family: var(--secondary-font);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 140%;
+    color: var(--text-main);
+    padding: 16px;
+    border: 1px solid rgba(91, 90, 125, 0.2);
+    border-radius: 16px;
+    width: 100%;
+    resize: none;
+    @include transition;
+    &:focus {
+      border: 1px solid #7e2dff;
+    }
+    &::placeholder {
+      opacity: 0.5;
+      color: var(--text-secondary);
+    }
+  }
+  &.error {
+    input {
+      border: 1px solid rgba($color: #cd0000, $alpha: 0.3);
+      &:focus {
+        border: 1px solid #cd0000;
+      }
+    }
+  }
+  .error {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 16px;
+    color: #cd0000;
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    width: 100%;
+  }
+}
+// 540px
+@include xsm-sm {
+  .input {
+    input,
+    textarea {
+      font-size: 14px;
+      padding: 14px;
+      border-radius: 14px;
+    }
+  }
+}

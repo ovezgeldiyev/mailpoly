@@ -1,0 +1,202 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.protect {
+  padding: 96px 0;
+  position: relative;
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    pointer-events: none;
+    &::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: "";
+      background: linear-gradient(
+        359.27deg,
+        rgba(209, 210, 255, 0.2) 0.54%,
+        #ffffff 99.29%
+      );
+    }
+    img {
+      @include fullImage;
+      position: relative;
+      opacity: .8;
+    }
+  }
+  &__inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    &-title {
+      width: calc(45% - 20px);
+      max-width: 510px;
+    }
+    &-main {
+      width: calc(55% - 20px);
+      max-width: 598px;
+      height: 672px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    &-col {
+      width: calc(50% - 8px);
+    }
+    h2 {
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+  }
+  &Item {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(2px) saturate(150%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+      inset 0 0 5px 8px rgba(255, 255, 255, 0.2);
+    margin-bottom: 16px;
+    &__content {
+      width: 100%;
+    }
+    &__icon {
+      width: 80px;
+      display: flex;
+      img {
+        width: 100%;
+        height: auto;
+      }
+    }
+    p {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      min-height: 40px;
+      text-transform: uppercase;
+      color: #131061;
+      margin-bottom: 16px;
+    }
+  }
+  &Place {
+    width: 100%;
+    height: 238px;
+    background: linear-gradient(
+      179.71deg,
+      rgba(255, 255, 255, 0) 0.26%,
+      rgba(255, 255, 255, 0.3) 50%
+    );
+    border-radius: 24px;
+    margin-bottom: 16px;
+    &:last-child {
+      margin: 0;
+    }
+  }
+}
+// 1340px
+@include xxlg-xxxlg {
+  .protect {
+    padding: 80px 0;
+    &__inner {
+      &-main {
+        height: 630px;
+      }
+    }
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .protect {
+    padding: 60px 0;
+    &__inner {
+      &-main {
+        height: 560px;
+      }
+    }
+    &Item {
+      &__icon {
+        width: 60px;
+      }
+      p {
+        margin-bottom: 12px;
+      }
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .protect {
+    &__inner {
+      flex-direction: column;
+      &-main {
+        width: 100%;
+        max-width: unset;
+        height: 700px;
+      }
+      &-title {
+        width: 100%;
+        max-width: unset;
+        order: -1;
+        margin-bottom: 30px;
+      }
+    }
+    &Item {
+      padding: 24px;
+      &__icon {
+        width: 80px;
+      }
+      p {
+        margin-bottom: 16px;
+        font-size: 16px;
+        line-height: 22px;
+        min-height: 44px;
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .protect {
+    padding: 50px 0;
+    &__inner {
+      &-col {
+        width: calc(50% - 4px);
+      }
+      &-main {
+        height: 440px;
+      }
+    }
+    &Item {
+      padding: 12px;
+      margin-bottom: 8px;
+      border-radius: 16px;
+      &__icon {
+        width: 50px;
+      }
+      p {
+        margin-bottom: 12px;
+        font-size: 12px;
+        line-height: 18px;
+        min-height: 36px;
+      }
+    }
+    &Place {
+      margin-bottom: 8px;
+      border-radius: 16px;
+    }
+  }
+}

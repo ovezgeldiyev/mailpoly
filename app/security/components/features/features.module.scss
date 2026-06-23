@@ -1,0 +1,103 @@
+@use "@/assets/css/components/1-main/mixin.scss" as *;
+.features {
+  position: relative;
+  padding: 48px 0;
+  background: linear-gradient(
+    31.72deg,
+    rgba(255, 255, 255, 0.2) 21.82%,
+    #f3f2fd 73.95%
+  );
+  &Item {
+    display: flex;
+    align-items: center;
+    margin-right: 24px;
+    h3 {
+      font-weight: 600;
+      font-size: 40px;
+      line-height: 120%;
+      text-transform: uppercase;
+      color: #5b5a7d;
+      white-space: nowrap;
+    }
+    svg {
+      width: 32px;
+      height: 32px;
+      margin-right: 24px;
+      color: #7e2dff;
+    }
+  }
+}
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.scroller {
+  display: flex;
+  width: max-content;
+  animation: marquee 35s linear infinite;
+}
+// 1340px
+@include xxlg-xxxlg {
+  .features {
+    &Item {
+      h3 {
+        font-size: 35px;
+      }
+    }
+  }
+}
+// 1180px
+@include xlg-xxlg {
+  .features {
+    padding: 40px 0;
+    &Item {
+      h3 {
+        font-size: 30px;
+      }
+    }
+  }
+}
+// 930px
+@include md-lg {
+  .features {
+    padding: 32px 0;
+    &Item {
+      margin-right: 16px;
+      svg {
+        width: 24px;
+        height: 24px;
+        margin-right: 16px;
+      }
+      h3 {
+        font-size: 25px;
+      }
+    }
+  }
+}
+// 540px
+@include xsm-sm {
+  .features {
+    padding: 24px 0;
+    &Item {
+      margin-right: 12px;
+      svg {
+        width: 20px;
+        height: 20px;
+        margin-right: 12px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+    }
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
